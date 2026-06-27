@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Backdrop — Remove &amp; Replace Image Backgrounds</title>
+<meta name="description" content="Remove image backgrounds and swap in any color, right in your browser. No uploads to a server, nothing stored." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">⎌</span>
+    <span class="brand-name">Backdrop</span>
+  </div>
+  <p class="topbar-note">Runs in your browser. Nothing leaves your device.</p>
+</header>
+
+<main>
+  <!-- HERO / LIGHT TABLE -->
+  <section class="stage" id="stage">
+    <div class="stage-frame">
+
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="image/png, image/jpeg, image/webp" hidden />
+
+        <div class="dropzone-empty" id="dropzoneEmpty">
+          <div class="lamp"></div>
+          <h1>Pull the backdrop.<br>Pick a new one.</h1>
+          <p class="stage-sub">Drop a photo on the light table, or</p>
+          <button class="btn-primary" id="browseBtn">Choose a photo</button>
+          <p class="stage-hint">PNG, JPG or WEBP · processed locally, never uploaded</p>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap" hidden>
+          <canvas id="bgCanvas"></canvas>
+          <canvas id="subjectCanvas"></canvas>
+          <div class="processing-overlay" id="processingOverlay" hidden>
+            <div class="processing-roll"></div>
+            <p id="processingLabel">Pulling the subject off the backdrop…</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BACKDROP ROLL : signature element -->
+      <aside class="roll-rack" id="rollRack" aria-label="Backdrop color roll">
+        <p class="roll-rack-label">Backdrop roll</p>
+        <div class="roll-track" id="rollTrack">
+          <button class="roll-swatch transparent active" data-color="transparent" title="Transparent" aria-label="Transparent backdrop"></button>
+          <button class="roll-swatch" data-color="#FFFFFF" style="--swatch:#FFFFFF" title="Studio white"></button>
+          <button class="roll-swatch" data-color="#0E0D0C" style="--swatch:#0E0D0C" title="Charcoal black"></button>
+          <button class="roll-swatch" data-color="#2F5FA3" style="--swatch:#2F5FA3" title="Backlot blue"></button>
+          <button class="roll-swatch" data-color="#3F7A52" style="--swatch:#3F7A52" title="Chroma green"></button>
+          <button class="roll-swatch" data-color="#C24A3E" style="--swatch:#C24A3E" title="Clay red"></button>
+          <button class="roll-swatch" data-color="#D9A441" style="--swatch:#D9A441" title="Marigold"></button>
+          <button class="roll-swatch" data-color="#9B7EBD" style="--swatch:#9B7EBD" title="Dusk violet"></button>
+          <button class="roll-swatch" data-color="#E7DFD3" style="--swatch:#E7DFD3" title="Paper tone"></button>
+        </div>
+        <label class="custom-swatch-label" for="customColor">
+          <span class="custom-swatch" id="customSwatchPreview"></span>
+          Custom
+          <input type="color" id="customColor" value="#2F5FA3" />
+        </label>
+      </aside>
+
+    </div>
+
+    <div class="stage-actions" id="stageActions" hidden>
+      <button class="btn-ghost" id="resetBtn">Start over</button>
+      <button class="btn-primary" id="downloadBtn">Download photo</button>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="strip" id="how">
+    <div class="strip-item">
+      <span class="strip-cue">on the table</span>
+      <p>Drop in a photo. It loads straight into your browser's memory — no server round trip.</p>
+    </div>
+    <div class="strip-item">
+      <span class="strip-cue">cut loose</span>
+      <p>A local model traces the subject and lifts it off whatever was behind it.</p>
+    </div>
+    <div class="strip-item">
+      <span class="strip-cue">new roll</span>
+      <p>Pull down any color from the rack, or pick a custom one — or leave it transparent.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Backdrop — built for photos you already own the rights to. Background removal runs entirely client-side via onnxruntime-web.</p>
+  </footer>
+</main>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
